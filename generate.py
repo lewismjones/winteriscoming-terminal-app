@@ -70,6 +70,62 @@ VARIANTS = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# Extras: original variations inspired by Winter is Coming. They are NOT part
+# of John Papa's theme. Written to extras/ instead of themes/.
+#
+# Where an extra darkens a colour, it keeps the hue and lowers the lightness
+# until the colour reaches about 4.5:1 contrast with the background (normal
+# colours) or 3:1 (bright colours).
+# ---------------------------------------------------------------------------
+EXTRAS = {
+    "dusk": {
+        # Dark Blue's colours on a medium blue.
+        "name": "Winter is Coming (Dusk)",
+        "background": "#123756",
+        "foreground": "#d6deeb",
+        "bold": "#d6deeb",
+        "cursor": "#219fd5",
+        "selection": "#24527d",  # a step lighter than the background
+        # black is Dark Blue's navy, so black text stays visible
+        "ansi": ["#011627", *_DARK_ANSI_NORMAL, *_DARK_ANSI_BRIGHT],
+    },
+    "frost": {
+        # Light's colours, darkened where needed, on a light blue.
+        "name": "Winter is Coming (Frost)",
+        "background": "#d0e6f7",
+        "foreground": "#403f53",
+        "bold": "#403f53",
+        "cursor": "#236ebf",
+        "selection": "#aacfee",
+        "bright_bold": False,  # bold keeps the stronger normal colours
+        "ansi": [
+            "#011627", "#c32321", "#067253", "#78631e",
+            "#2065b0", "#6b36ff", "#00707c", "#5c656e",
+            "#78838f",  # bright black: a faded grey (Light uses the text colour)
+            "#f43434", "#259077", "#9d7e14",
+            "#3f82dc", "#b15a91", "#008fa1", "#403f53",
+        ],
+    },
+    "light-high-contrast": {
+        # Light with its readability problems fixed, on white.
+        "name": "Winter is Coming (Light High Contrast)",
+        "background": "#ffffff",
+        "foreground": "#403f53",
+        "bold": "#403f53",
+        "cursor": "#236ebf",       # Light's #219fd5 is only 3:1 on white
+        "selection": "#bcd5ee",    # a little stronger than Light's #cee1f0
+        "bright_bold": False,      # bold keeps the stronger normal colours
+        "ansi": [
+            "#011627", "#dd3432", "#078763", "#8c7424",
+            "#236ebf", "#7c4dff", "#008290", "#6d7883",
+            "#8a94a0",  # bright black: a faded grey (Light uses the text colour)
+            "#f66262", "#2ba789", "#b39017",
+            "#4e8cdf", "#b15a91", "#00a3b8", "#403f53",
+        ],
+    },
+}
+
 ANSI_KEYS = [
     "ANSIBlackColor", "ANSIRedColor", "ANSIGreenColor", "ANSIYellowColor",
     "ANSIBlueColor", "ANSIMagentaColor", "ANSICyanColor", "ANSIWhiteColor",
@@ -124,7 +180,8 @@ def build_profile(variant: dict) -> dict:
         "ProfileCurrentVersion": 2.07,
         # VS Code draws bold text in bright colours by default
         # (terminal.integrated.drawBoldTextInBrightColors), so match it.
-        "UseBrightBold": True,
+        # An extra can turn it off with "bright_bold": False.
+        "UseBrightBold": variant.get("bright_bold", True),
         # Terminal's "Dynamic foreground colors" adjusts ANSI text colours on
         # screen, so the theme's exact values would not show. Turn it off.
         "DynamicANSIForegroundColors": False,
@@ -141,16 +198,22 @@ def build_profile(variant: dict) -> dict:
     return profile
 
 
-def main() -> None:
-    out_dir = Path(__file__).resolve().parent / "themes"
+def write_profiles(variants: dict, folder: str) -> None:
+    root = Path(__file__).resolve().parent
+    out_dir = root / folder
     out_dir.mkdir(exist_ok=True)
-    for variant in VARIANTS.values():
+    for variant in variants.values():
         # Terminal.app names an imported profile after the file, so the file
         # name must be the theme's display name, e.g. "Winter is Coming (Dark Blue)".
         path = out_dir / f"{variant['name']}.terminal"
         with path.open("wb") as fh:
             plistlib.dump(build_profile(variant), fh, fmt=plistlib.FMT_XML, sort_keys=True)
-        print(f"wrote {path.relative_to(out_dir.parent)}")
+        print(f"wrote {path.relative_to(root)}")
+
+
+def main() -> None:
+    write_profiles(VARIANTS, "themes")
+    write_profiles(EXTRAS, "extras")
 
 
 if __name__ == "__main__":
