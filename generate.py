@@ -16,26 +16,56 @@ import plistlib
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Variants. Colours come from the theme's `terminal.*` keys
-# (themes/WinterIsComing-<variant>-color-theme.json in the original repo).
-# To add a variant (e.g. Dark Black, Light), add another entry here.
+# Variants. Colours come from the theme's `terminal.*` keys in the original
+# repo's themes/*.json files. The "No Italics" variants use the same colours.
+#
+# Selection: the original's terminal.selectionBackground is translucent
+# (#4373c240), which Terminal.app can't use, so each variant uses its own
+# solid editor.selectionBackground instead.
 # ---------------------------------------------------------------------------
+
+# Dark Blue and Dark Black share every ANSI colour; only the background differs.
+_DARK_ANSI_BRIGHT = [
+    "#5f7e97", "#ef9a9a", "#addb67", "#ffcb6b",
+    "#82aaff", "#c792ea", "#7fdbca", "#ffffff",
+]
+_DARK_ANSI_NORMAL = [  # black (index 0) is set per variant: it equals the background
+    "#ef5350", "#22da6e", "#f7ecb5",
+    "#219fd5", "#c792ea", "#80cbc4", "#d6deeb",
+]
+
 VARIANTS = {
-    "dark-blue": {
+    "dark-blue": {  # themes/WinterIsComing-dark-blue-color-theme.json
         "name": "Winter is Coming (Dark Blue)",
         "background": "#011627",
         "foreground": "#d6deeb",
         "bold": "#d6deeb",
         "cursor": "#219fd5",
-        # VS Code uses translucent #4373c240; Terminal needs a solid colour.
         "selection": "#103362",
+        # 0-7: black, red, green, yellow, blue, magenta, cyan, white; 8-15: bright
+        "ansi": ["#011627", *_DARK_ANSI_NORMAL, *_DARK_ANSI_BRIGHT],
+    },
+    "dark-black": {  # themes/WinterIsComing-dark-color-theme.json
+        "name": "Winter is Coming (Dark Black)",
+        "background": "#282822",
+        "foreground": "#d6deeb",
+        "bold": "#d6deeb",
+        "cursor": "#219fd5",
+        "selection": "#103362",
+        "ansi": ["#282822", *_DARK_ANSI_NORMAL, *_DARK_ANSI_BRIGHT],
+    },
+    "light": {  # themes/WinterIsComing-light-color-theme.json
+        "name": "Winter is Coming (Light)",
+        "background": "#ffffff",
+        "foreground": "#403f53",
+        "bold": "#403f53",
+        "cursor": "#219fd5",
+        "selection": "#cee1f0",
         "ansi": [
-            # 0-7: black, red, green, yellow, blue, magenta, cyan, white
-            "#011627", "#ef5350", "#22da6e", "#f7ecb5",
-            "#219fd5", "#c792ea", "#80cbc4", "#d6deeb",
-            # 8-15: bright versions
-            "#5f7e97", "#ef9a9a", "#addb67", "#ffcb6b",
-            "#82aaff", "#c792ea", "#7fdbca", "#ffffff",
+            "#011627", "#de3d3b", "#08916a", "#c5a332",
+            "#236ebf", "#7c4dff", "#0097a7", "#7e8993",
+            "#403f53", "#f76c6c", "#49d0b0", "#e7c244",
+            "#4e8cdf", "#b15a91", "#00bcd4", "#403f53",
         ],
     },
 }

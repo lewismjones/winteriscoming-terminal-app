@@ -3,27 +3,30 @@
 An **unofficial** port of John Papa's [Winter is Coming](https://github.com/johnpapa/vscode-winteriscoming) VS Code theme to the macOS Terminal app.
 
 ![Winter is Coming (Dark Blue) in Terminal.app](screenshots/dark-blue.png)
-<!-- TODO: add screenshots/dark-blue.png -->
 
 ## Variants
 
+All three colour variants of the original theme are included:
+
 | Variant | File |
 |---|---|
-| Dark Blue | [`themes/Winter is Coming (Dark Blue).terminal`](themes/) |
+| Dark Blue | [`Winter is Coming (Dark Blue).terminal`](themes/) |
+| Dark Black | [`Winter is Coming (Dark Black).terminal`](themes/) |
+| Light | [`Winter is Coming (Light).terminal`](themes/) |
 
-More variants from the original theme are planned.
+The original's "No Italics" variants use the same colours as their regular versions, so they don't need separate profiles.
 
 ## Install
 
-1. Download the `.terminal` file from the [`themes`](themes/) folder. Open the file on GitHub and click **Download raw file**.
+1. Download a `.terminal` file from the [`themes`](themes/) folder. Open the file on GitHub and click **Download raw file**.
 2. Import it in either of these ways:
    - Double-click the file, or
    - In Terminal, open **Settings → Profiles**, click the **⋯** button under the profile list, and choose **Import…**.
-3. Select **Winter is Coming (Dark Blue)** in the profile list and click **Default** to use it for new windows.
+3. Select the imported profile, e.g. **Winter is Coming (Dark Blue)**, and click **Default** to use it for new windows.
 
 To update to a newer version, delete the old profile first (select it and click **–**), then import the new file. Importing again without deleting adds a second copy.
 
-## What the profile sets
+## What the profiles set
 
 - **Colours:** background, text, bold text, cursor, selection and the 16 ANSI colours
 - **Use bright colors for bold text:** on, which matches how VS Code's terminal draws bold text
@@ -33,16 +36,20 @@ Everything else, including the font, font size and window size, uses Terminal's 
 
 ## Colours
 
-The colours come from the `terminal.*` keys in the original theme's
-[`WinterIsComing-dark-blue-color-theme.json`](https://github.com/johnpapa/vscode-winteriscoming/blob/master/themes/WinterIsComing-dark-blue-color-theme.json).
+The colours come from the `terminal.*` keys in the original theme's files in
+[`themes/`](https://github.com/johnpapa/vscode-winteriscoming/tree/main/themes).
+
+### Dark Blue and Dark Black
+
+The two dark variants share every colour except the background.
 
 | Role | Normal | Bright |
 |---|---|---|
-| Background | `#011627` | |
+| Background | `#011627` (Dark Blue), `#282822` (Dark Black) | |
 | Text / bold text | `#d6deeb` | |
 | Cursor | `#219fd5` | |
 | Selection | `#103362` | |
-| Black | `#011627` | `#5f7e97` |
+| Black | same as the background | `#5f7e97` |
 | Red | `#ef5350` | `#ef9a9a` |
 | Green | `#22da6e` | `#addb67` |
 | Yellow | `#f7ecb5` | `#ffcb6b` |
@@ -51,10 +58,28 @@ The colours come from the `terminal.*` keys in the original theme's
 | Cyan | `#80cbc4` | `#7fdbca` |
 | White | `#d6deeb` | `#ffffff` |
 
-Notes:
+### Light
 
-- **Selection:** VS Code uses a translucent selection (`#4373c240`). Terminal needs a solid colour, so this port uses `#103362`, the same value as the [Neovim port](https://github.com/bytebeast/winteriscoming.nvim).
-- **Black** is the same as the background, as in the original, so text drawn in ANSI black is invisible.
+| Role | Normal | Bright |
+|---|---|---|
+| Background | `#ffffff` | |
+| Text / bold text | `#403f53` | |
+| Cursor | `#219fd5` | |
+| Selection | `#cee1f0` | |
+| Black | `#011627` | `#403f53` |
+| Red | `#de3d3b` | `#f76c6c` |
+| Green | `#08916a` | `#49d0b0` |
+| Yellow | `#c5a332` | `#e7c244` |
+| Blue | `#236ebf` | `#4e8cdf` |
+| Magenta | `#7c4dff` | `#b15a91` |
+| Cyan | `#0097a7` | `#00bcd4` |
+| White | `#7e8993` | `#403f53` |
+
+### Notes
+
+- **Selection:** the original's terminal selection colour is translucent (`#4373c240`), which Terminal.app can't use. Each profile uses the theme's own solid editor selection colour instead.
+- **Black:** in the dark variants, ANSI black is the same as the background, as in the original, so text drawn in black is invisible.
+- **Light and bold text:** some of Light's bright colours (yellow, green, cyan) are pale on white. Because bold text uses the bright colours, bold text in those colours can be hard to read. VS Code partly hides this with its minimum-contrast setting; Terminal has no equivalent. If it bothers you, turn off **Use bright colors for bold text** in the profile's Text settings.
 - Colours are stored in the sRGB colour space, so they match VS Code on screen.
 
 ## Building
