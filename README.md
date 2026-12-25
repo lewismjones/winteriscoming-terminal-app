@@ -18,8 +18,10 @@ The original's "No Italics" variants use the same colours as their regular versi
 
 ## Install
 
-1. Download a `.terminal` file from the [`themes`](themes/) folder. Open the file on GitHub and click **Download raw file**.
-2. Import it in either of these ways:
+1. Download the zip from the [latest release](https://github.com/lewismjones/winteriscoming-terminal-app/releases/latest) and unzip it. It contains all three variants.
+
+   You can also download a single variant from the [`themes`](themes/) folder: open the file on GitHub and click **Download raw file**.
+2. Import the variant you want in either of these ways:
    - Double-click the file, or
    - In Terminal, open **Settings → Profiles**, click the **⋯** button under the profile list, and choose **Import…**.
 3. Select the imported profile, e.g. **Winter is Coming (Dark Blue)**, and click **Default** to use it for new windows.
